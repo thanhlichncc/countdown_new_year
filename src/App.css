@@ -1,0 +1,254 @@
+:root {
+  --title-font-size: clamp(4rem, 6vw, 6rem);
+  --subtitle-font-size: clamp(3rem, 6vw, 5rem);
+  --title-letter-spacing: clamp(-1px, -0.5vw, -3px);
+  --bg-color: black;
+  --color-01: #45aaf2; 
+  --color-02: #ffc312; 
+  --color-03: #26de81; 
+  --color-04: #d980fa; 
+}
+
+@keyframes animate-color-01 {
+  0% { top: 0; right: 0; }
+  50% { top: 100%; right: 75%; }
+  75% { top: 100%; right: 25%; }
+  100% { top: 0; right: 0; }
+}
+@keyframes animate-color-02 {
+  0% { top: -50%; left: 0; }
+  60% { top: 100%; left: 75%; }
+  40% { top: 100%; left: 25%; }
+  100% { top: -50%; left: 0; }
+}
+@keyframes animate-color-03 {
+  0% { bottom: 0; left: 0; }
+  40% { bottom: 100%; left: 75%; }
+  60% { bottom: 40%; left: 50%; }
+  100% { bottom: 0; left: 0; }
+}
+@keyframes animate-color-04 {
+  0% { bottom: -50%; right: 0; }
+  50% { bottom: 0; right: 40%; }
+  80% { bottom: 50%; right: 25%; }
+  100% { bottom: -50%; right: 0; }
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fireworks-area > div {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: black;
+}
+
+.content {
+  position: absolute;
+  color: white;
+  text-align: center;
+}
+
+h1.title {
+  font-size: var(--title-font-size);
+  letter-spacing: var(--title-letter-spacing);
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  margin: 0;
+}
+
+.animate-color {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  mix-blend-mode: darken;
+}
+
+.animate-color__item {
+  width: 60vw;
+  height: 60vh;
+  overflow: hidden;
+  position: absolute;
+  background-color: var(--color-01);
+  filter: blur(1.5rem);
+  mix-blend-mode: overlay;
+}
+
+.animate-color__item:nth-of-type(1) {
+  top: -50%;
+  animation: animate-color-01 6s ease-in-out infinite alternate;
+}
+
+.animate-color__item:nth-of-type(2) {
+  background-color: var(--color-02);
+  top: 0;
+  right: 0;
+  animation: animate-color-02 6s ease-in-out infinite alternate;
+}
+
+.animate-color__item:nth-of-type(3) {
+  background-color: var(--color-03);
+  left: 0;
+  bottom: 0;
+  animation: animate-color-03 4s ease-in-out infinite alternate;
+}
+
+.animate-color__item:nth-of-type(4) {
+  background-color: var(--color-04);
+  right: 0;
+  bottom: -50%;
+  animation: animate-color-04 12s ease-in-out infinite alternate;
+}
+
+.author {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+.author a {
+  color: #dfe4ea;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.author a:hover {
+  color: #ff7979;
+}
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.timer-item span {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #ffcc00; 
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
+}
+
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid white;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+  font-size: 1.5rem;
+}
+
+.music-control:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --title-font-size: clamp(2.5rem, 8vw, 4rem);
+    --subtitle-font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .countdown-timer {
+    gap: 10px;
+  }
+
+  .timer-item span {
+    font-size: 3.5rem;
+  }
+
+  .content {
+    padding: 0 20px;
+  }
+
+  .music-control {
+    top: 15px;
+    right: 15px;
+    padding: 8px 12px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --title-font-size: clamp(2rem, 10vw, 3rem);
+    --subtitle-font-size: clamp(1.5rem, 8vw, 2.5rem);
+  }
+
+  .countdown-timer {
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .timer-item span {
+    font-size: 2.5rem;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.8);
+  }
+
+  .content {
+    padding: 0 15px;
+    width: 100%;
+  }
+
+  h1.title {
+    line-height: 1.2;
+  }
+
+  .music-control {
+    top: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 1.2rem;
+  }
+
+  .animate-color__item {
+    width: 80vw;
+    height: 80vh;
+    filter: blur(1rem);
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --title-font-size: clamp(1.5rem, 10vw, 2.5rem);
+  }
+
+  .countdown-timer {
+    gap: 3px;
+  }
+
+  .timer-item span {
+    font-size: 2rem;
+  }
+
+  .music-control {
+    padding: 5px 8px;
+    font-size: 1rem;
+  }
+}
+
